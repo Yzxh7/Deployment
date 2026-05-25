@@ -14,8 +14,7 @@ frontend/.vite/
 # Database
 *.db
 
-# Environment files
-.env
+
 
 # VS Code
 .vscode/
