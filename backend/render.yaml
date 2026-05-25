@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: order-fulfillment-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port 8000
+    envVars:
+      - key: DATABASE_URL
+        scope: build
+        value: ${DATABASE_URL}
+      - key: ENVIRONMENT
+        value: production
+      - key: FRONTEND_URL
+        scope: build
+        value: ${FRONTEND_URL}
+      - key: CORS_ORIGINS
+        scope: build
+        value: ${CORS_ORIGINS}
+
+databases:
+  - name: order-review-db
+    engine: postgresql
+    version: "15"
+    ipAllowList:
+      - source: 0.0.0.0/0
+        description: Everywhere

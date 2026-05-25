@@ -1,0 +1,35 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Build artifacts
+.cache/
+.next/
+
+# ✅ Local dev env — never commit (contains localhost URLs / secrets)
+.env.local
+.env.*.local
+
+# ✅ .env IS committed — it holds the production Render URL (VITE_API_URL)
+# and is safe to keep in the repo since it contains no secrets.
+# Do NOT add .env here.
